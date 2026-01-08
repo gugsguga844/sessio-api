@@ -11,6 +11,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
  *     title="User",
  *     description="User model",
  *     @OA\Property(property="id", type="integer", example=1),
+ *     @OA\Property(property="category_id", type="integer", example=1),
  *     @OA\Property(property="full_name", type="string", example="Maria Silva"),
  *     @OA\Property(property="professional_title", type="string", nullable=true, example="Dra."),
  *     @OA\Property(property="email", type="string", format="email", example="maria@email.com"),
@@ -37,6 +38,7 @@ class UserResource extends JsonResource
     {
         return [
             'id' => $this->id,
+            'category_id' => $this->category_id,
             'full_name' => $this->full_name,
             'professional_title' => $this->professional_title,
             'email' => $this->email,
