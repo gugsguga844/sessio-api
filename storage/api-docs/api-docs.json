@@ -29,6 +29,12 @@
                                         "type": "string",
                                         "example": "Maria Silva"
                                     },
+                                    "category_id": {
+                                        "description": "ID da categoria/nicho do profissional",
+                                        "type": "integer",
+                                        "example": 1,
+                                        "nullable": true
+                                    },
                                     "professional_title": {
                                         "type": "string",
                                         "example": "Dra.",
@@ -460,6 +466,49 @@
                 ]
             }
         },
+        "/api/categories": {
+            "get": {
+                "tags": [
+                    "Meta"
+                ],
+                "summary": "Listar categorias/nichos disponíveis",
+                "operationId": "3f5817a34833d0a1f4af4548dd3aeaba",
+                "responses": {
+                    "200": {
+                        "description": "Lista de categorias",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "categories": {
+                                            "type": "array",
+                                            "items": {
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "integer",
+                                                        "example": 1
+                                                    },
+                                                    "name": {
+                                                        "type": "string",
+                                                        "example": "Saúde/Psicologia"
+                                                    },
+                                                    "slug": {
+                                                        "type": "string",
+                                                        "example": "health-psychology"
+                                                    }
+                                                },
+                                                "type": "object"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/api/clients": {
             "get": {
                 "tags": [
@@ -689,6 +738,139 @@
                         "sanctum": []
                     }
                 ]
+            }
+        },
+        "/api/i18n/dictionary": {
+            "get": {
+                "tags": [
+                    "I18n"
+                ],
+                "summary": "Obter dicionário i18n para o usuário autenticado",
+                "operationId": "12a61d8a0d47e08786a715f180bf99ba",
+                "parameters": [
+                    {
+                        "name": "locale",
+                        "in": "query",
+                        "description": "Locale desejado (ex: pt-BR)",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "example": "pt-BR"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Dicionário i18n mesclado (global + categoria do usuário)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "category_id": {
+                                            "type": "integer",
+                                            "example": 1
+                                        },
+                                        "locale": {
+                                            "type": "string",
+                                            "example": "pt-BR"
+                                        },
+                                        "updated_at": {
+                                            "type": "string",
+                                            "format": "date-time"
+                                        },
+                                        "dictionary": {
+                                            "type": "object",
+                                            "example": {
+                                                "entities": {
+                                                    "client": {
+                                                        "singular": "Paciente",
+                                                        "plural": "Pacientes"
+                                                    }
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/i18n/public-dictionary": {
+            "get": {
+                "tags": [
+                    "I18n"
+                ],
+                "summary": "Obter dicionário i18n público para uma categoria específica",
+                "operationId": "70d3da364cd57e427936bed319d96d33",
+                "parameters": [
+                    {
+                        "name": "category_id",
+                        "in": "query",
+                        "description": "ID da categoria/nicho",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "locale",
+                        "in": "query",
+                        "description": "Locale desejado (ex: pt-BR)",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "example": "pt-BR"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Dicionário i18n para a categoria informada",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "category_id": {
+                                            "type": "integer",
+                                            "example": 1
+                                        },
+                                        "locale": {
+                                            "type": "string",
+                                            "example": "pt-BR"
+                                        },
+                                        "updated_at": {
+                                            "type": "string",
+                                            "format": "date-time"
+                                        },
+                                        "dictionary": {
+                                            "type": "object",
+                                            "example": {
+                                                "entities": {
+                                                    "client": {
+                                                        "singular": "Cliente",
+                                                        "plural": "Clientes"
+                                                    }
+                                                }
+                                            },
+                                            "additionalProperties": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
             }
         },
         "/upload-image": {
@@ -987,6 +1169,11 @@
                                                     "type": "number",
                                                     "format": "float",
                                                     "example": 4550.5
+                                                },
+                                                "previous_month_value": {
+                                                    "type": "number",
+                                                    "format": "float",
+                                                    "example": 3956.96
                                                 },
                                                 "comparison_previous_month_percentage": {
                                                     "type": "number",
@@ -1654,6 +1841,10 @@
                         "type": "integer",
                         "example": 1
                     },
+                    "category_id": {
+                        "type": "integer",
+                        "example": 1
+                    },
                     "full_name": {
                         "type": "string",
                         "example": "Maria Silva"
@@ -1847,6 +2038,10 @@
                         "type": "integer",
                         "example": 1
                     },
+                    "category_id": {
+                        "type": "integer",
+                        "example": 1
+                    },
                     "full_name": {
                         "type": "string",
                         "example": "Maria Silva"
@@ -1949,8 +2144,16 @@
             "description": "Auth"
         },
         {
+            "name": "Meta",
+            "description": "Meta"
+        },
+        {
             "name": "Clients",
             "description": "Clients"
+        },
+        {
+            "name": "I18n",
+            "description": "I18n"
         },
         {
             "name": "Sessions",

@@ -98,5 +98,3 @@ php artisan test
 Após executar `php artisan l5-swagger:generate`, a documentação interativa, juntamente com todas as endpoints do projeto, estará disponível em:
 
 `http://localhost:8000/api/documentation`
-
-

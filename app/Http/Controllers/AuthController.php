@@ -23,6 +23,7 @@ class AuthController extends Controller
      *         @OA\JsonContent(
      *             required={"full_name","email","password","password_confirmation"},
      *             @OA\Property(property="full_name", type="string", example="Maria Silva"),
+     *             @OA\Property(property="category_id", type="integer", nullable=true, example=1, description="ID da categoria/nicho do profissional"),
      *             @OA\Property(property="professional_title", type="string", example="Dra.", nullable=true),
      *             @OA\Property(property="email", type="string", example="maria@email.com"),
      *             @OA\Property(property="password", type="string", example="senha123"),
@@ -56,6 +57,7 @@ class AuthController extends Controller
     {
         $validated = $request->validate([
             'full_name' => 'required|string|max:255',
+            'category_id' => 'sometimes|integer|exists:categories,id',
             'email' => 'required|string|email|max:255|unique:users',
             'password' => 'required|string|min:6|confirmed',
             'professional_title' => 'nullable|string|max:20',
@@ -67,6 +69,7 @@ class AuthController extends Controller
         ]);
 
         $user = User::create([
+            'category_id' => $validated['category_id'] ?? 1,
             'full_name' => $validated['full_name'],
             'email' => $validated['email'],
             'password' => Hash::make($validated['password']),

@@ -4,6 +4,7 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
@@ -16,6 +17,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  *     title="User",
  *     description="Modelo de Usuário",
  *     @OA\Property(property="id", type="integer", example=1),
+ *     @OA\Property(property="category_id", type="integer", example=1),
  *     @OA\Property(property="full_name", type="string", example="Maria Silva"),
  *     @OA\Property(property="professional_title", type="string", example="Psicóloga"),
  *     @OA\Property(property="email", type="string", example="maria@email.com"),
@@ -39,6 +41,7 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $fillable = [
+        'category_id',
         'full_name',
         'professional_title',
         'email',
@@ -102,5 +105,10 @@ class User extends Authenticatable
     public function preference()
     {
         return $this->hasOne(UserPreference::class, 'user_id');
+    }
+
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(Category::class, 'category_id');
     }
 }
